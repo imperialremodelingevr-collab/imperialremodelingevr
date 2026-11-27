@@ -1,5 +1,37 @@
+# Imperial Remodeling EVR — everyone is welcome to read the public pages.
 User-agent: *
 Allow: /
 Disallow: /api/
+
+# Search and AI crawlers (explicitly allowed so no plugin or rule blocks them by accident)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
 
 Sitemap: https://www.imperialremodelingevr.com/sitemap.xml
