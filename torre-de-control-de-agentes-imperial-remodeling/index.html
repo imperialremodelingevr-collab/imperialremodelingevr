@@ -283,6 +283,13 @@ input[type="search"], .tform input[type="number"], .tbar2 input { width: 100%; b
 @keyframes drfx { to { transform: rotate(6deg) scale(1.06); } }
 .drtop .drmode { color: #ffd86a; font-weight: 700; letter-spacing: .12em; }
 .drbar .btn.sport.on { background: #ffd86a; color: #1a1300; border-color: #ffd86a; }
+#app.intro { grid-template-columns: minmax(0, 1fr) 0; }
+#app.intro .roster, #app.intro .rdock, #app.intro .strip, #app.intro .lift, #app.intro .tools, #app.intro .score, #app.intro .zenbtn, #app.intro .voice, #app.intro .bubble, #app.intro #quoteCard, #app.intro #micBanner, #app.intro .dock, #app.intro .panel, #app.intro #jarvis, #app.intro .hud .stats, #app.intro #voHint { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+#app.intro .alert { display: none !important; }
+#introCap { position: fixed; left: 50%; bottom: 9%; transform: translateX(-50%); z-index: 40; max-width: min(780px, 92%); padding: 12px 20px 14px; background: rgba(4, 10, 18, .8); border: 1px solid rgba(127, 240, 255, .4); box-shadow: 0 0 30px rgba(60, 200, 255, .18); color: #e6f7ff; font: 16px/1.5 var(--body); text-align: center; backdrop-filter: blur(5px); animation: plin .5s ease-out; }
+#introCap b { display: block; margin-bottom: 4px; color: #7ff0ff; font: 600 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+#introCap[hidden], #introBar[hidden] { display: none; }
+#introBar { position: fixed; right: 18px; top: 18px; z-index: 41; display: flex; gap: 8px; }
 #plTerm { position: fixed; z-index: 35; left: calc(var(--gutter-l, 0px) + 16px); bottom: 96px; width: min(430px, calc(100% - 32px)); padding: 9px 12px 10px; background: rgba(4, 10, 16, .86); border: 1px solid rgba(127, 240, 255, .45); border-radius: 6px; box-shadow: 0 0 22px rgba(60, 200, 255, .18); font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #bfeaf5; pointer-events: none; backdrop-filter: blur(4px); }
 #plTerm[hidden] { display: none; }
 #plTerm h3 { margin: 0 0 5px; font: 600 10.5px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: #7ff0ff; display: flex; justify-content: space-between; gap: 8px; }
@@ -620,7 +627,7 @@ details.done > summary { cursor: pointer; margin-top: 16px; font: 500 10.5px/1.3
       <button class="btn" id="btnHome" type="button">Torre completa</button>
       <button class="btn extra" id="btnTour" type="button">Recorrido: apagado</button>
       <button class="btn" id="btnWalk" type="button" title="Recorre a pie cada piso de la torre y la nave anexo">🚶 Caminar</button>
-      <button class="btn" id="btnDrone" type="button" title="Monta el dron EVR: vuela por la ciudad, dispara a los drones de práctica y mira la guerra entre planetas">🚁 Dron</button>
+      <button class="btn" id="btnIntro" type="button" title="Vuelve a ver la presentación: toma de todo el universo y Jarvis te cuenta qué hay que arreglar">🎬 Intro</button><button class="btn" id="btnDrone" type="button" title="Monta el dron EVR: vuela por la ciudad, dispara a los drones de práctica y mira la guerra entre planetas">🚁 Dron</button>
       <button class="btn" id="btnPost" type="button" title="Oficina Postal: tu correo filtrado, borradores de respuesta y el seguimiento del robot NEO">📮 Postal</button>
       <button class="btn" id="btnOS" type="button" title="Agentic OS: todo lo de Claude y los agentes en un solo lugar (pisos, rutinas, conexiones, modelos, tokens y skills)">🧠 Agentic OS</button>
       <button class="btn" id="btnBit" type="button" title="Bitácora de propiedades: cada casa que compras, con croquis, gastos, materiales, personas y días en una hoja que escribes o dictas">📒 Bitácora</button>
@@ -796,6 +803,8 @@ details.done > summary { cursor: pointer; margin-top: 16px; font: 500 10.5px/1.3
   <canvas class="walkmap" id="walkMap" width="200" height="150" hidden aria-label="Plano del piso"></canvas>
   <div class="walkhint" id="walkHint" hidden></div>
   <div id="plTerm" hidden aria-live="off"></div>
+  <div id="introCap" hidden role="status" aria-live="polite"><b>Jarvis</b><span></span></div>
+  <div id="introBar" hidden><button class="btn" id="introSkip" type="button">Saltar intro</button><button class="btn" id="introNever" type="button">No volver a mostrar</button></div>
   <div class="drhud" id="droneHud" hidden>
     <div class="drtop" role="status" aria-live="off"><span>🚁 Dron EVR</span><span>🎯 <b id="drScore">0</b></span><span>⬆ <b id="drAlt">0 m</b></span><span>⚡ <b id="drSpd">0 km/h</b></span><span class="drmode" id="drMode"></span><span class="drwar" id="drWar"></span></div>
     <div class="drcross" id="drCross" aria-hidden="true"></div><div id="drFx" aria-hidden="true"></div>
@@ -1738,7 +1747,44 @@ details.done > summary { cursor: pointer; margin-top: 16px; font: 500 10.5px/1.3
     if (r === '__ask') { jarvisAsk(t); return; }
     if (r) { $('#jaAns').textContent = 'Jarvis: ' + r; voiceSay(null, r); }
   });
-  setTimeout(function () { if (VOICE.on) jarvisBrief(true); else if (PREFS.jarvis !== false && !JA.shown) jarvisOpen(false); }, 3800);
+  /* ---- Intro: toma de todo el universo; Jarvis cuenta y solo aparece lo que hay que arreglar ---- */
+  var INTRO = { on: false, timer: 0, t2: 0 };
+  function introCap(t) { var c = $('#introCap'); c.hidden = false; c.querySelector('span').textContent = t; }
+  function introEnd(never) {
+    if (!INTRO.on) return; INTRO.on = false; clearTimeout(INTRO.timer); clearTimeout(INTRO.t2); try { if (TTS) TTS.cancel(); } catch (e) {}
+    $('#app').classList.remove('intro'); $('#introCap').hidden = true; $('#introBar').hidden = true;
+    if (never) { PREFS.intro = false; toast('No se mostrará la intro. Puedes verla con 🎬 Intro.'); }
+    PREFS.snap = INTRO.sn && INTRO.sn.snap || PREFS.snap; PREFS.lastSeen = Date.now(); savePrefs();
+    deselect(); if (scene3d && scene3d.cityView) scene3d.cityView();
+    if (PREFS.jarvis !== false) { try { jarvisOpen(false); jarvisMini(true); } catch (e) {} }
+  }
+  function introSpeak(text, cb) {
+    introCap(text); var fired = false, go = function () { if (fired || !INTRO.on) return; fired = true; clearTimeout(INTRO.t2); cb(); };
+    if (VOICE.on && TTS) { voiceSay(null, text, function () { INTRO.timer = setTimeout(go, 700); }); INTRO.t2 = setTimeout(go, Math.max(9000, text.length * 110)); }
+    else INTRO.timer = setTimeout(go, Math.max(4200, text.length * 62));
+  }
+  function introStart() {
+    if (INTRO.on || !scene3d || !scene3d.universeView) return false;
+    closeCoach(); if (DRONING) exitDrone(); if (WALKING) exitWalk(); if (OFFICE) { OFFICE = null; if (scene3d.setOffice) scene3d.setOffice(null); renderOfficeBar(); }
+    try { stopTour(); jarvisTour(false); } catch (e) {}
+    INTRO.on = true; deselect(); $('#app').classList.add('intro'); $('#introBar').hidden = false; scene3d.universeView();
+    var r = jarvisReport(), sn = sinceText(), N = AGENTS.length, work = AGENTS.filter(function (a) { return a.status === 'working'; }).length; INTRO.sn = sn;
+    var steps = []; (r.watch || []).forEach(function (x) { if (x.ag && byId(x.ag) && steps.filter(function (y) { return y.ag === x.ag; }).length < 1) steps.push(x); }); steps = steps.slice(0, 5);
+    var hi = (function () { var h = new Date().getHours(); return h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches'; })();
+    var first = hi + ', Nesty. Esta es tu ciudad de agentes vista desde el universo: ' + N + ' agentes en la torre, ' + work + ' trabajando. ' + sn.text + (POST.neo ? ' Sobre tu robot NEO: ' + neoLine() + '.' : '');
+    var i = 0;
+    function next() {
+      if (!INTRO.on) return;
+      if (i >= steps.length) { introSpeak(steps.length ? 'Eso es todo lo que necesita tu atención. Toca un agente para corregirlo, o di «Hey Jarvis».' : 'No hay nada que arreglar por ahora. Todo marcha bien. Di «Hey Jarvis» si necesitas algo.', function () { introEnd(false); }); return; }
+      var st = steps[i++]; select(st.ag, true); introSpeak(st.t, next);
+    }
+    introSpeak(first, function () { if (steps.length) introSpeak(steps.length === 1 ? 'Hay una cosa que necesita tu atención. Mira.' : 'Hay ' + steps.length + ' cosas que necesitan tu atención. Te las muestro una por una.', next); else next(); });
+    return true;
+  }
+  $('#introSkip').onclick = function () { introEnd(false); };
+  $('#introNever').onclick = function () { introEnd(true); };
+  $('#btnIntro').onclick = function () { if (INTRO.on) introEnd(false); else introStart(); };
+  setTimeout(function () { if (PREFS.intro !== false && introStart()) return; if (VOICE.on) jarvisBrief(true); else if (PREFS.jarvis !== false && !JA.shown) jarvisOpen(false); }, 3800);
   setInterval(function () { if (!$('#jarvis').hidden && !JT.on) jarvisRender(); }, 20000);
   function wantsLLM(n) { return !!SAMPLE && JENG.mode !== 'local' && (n.split(' ').length > 5 || /\b(crea|crear|agrega|agregar|anota|anotar|guarda|guardar|recuerdame|programa|programar|mejora|mejoras|porque|por que|puedes|quiero|necesito|dime|explica|explicame|ayudame|compara|resume|resumen de|cuanto|cuantos|cuantas|cual|cuales)\b/.test(n)); }
   function heard(txt) {
@@ -3311,7 +3357,7 @@ details.done > summary { cursor: pointer; margin-top: 16px; font: 500 10.5px/1.3
   $('#btnCalls').onclick = function () { CALLS.on = !CALLS.on; PREFS.calls = CALLS.on; savePrefs(); $('#btnCalls').textContent = 'Llamados: ' + (CALLS.on ? 'sí' : 'no'); toast(CALLS.on ? 'Los agentes te llamarán cuando te necesiten' : 'Llamados de los agentes apagados'); };
   $('#btnSpeed').onclick = function () { if (scene3d) $('#btnSpeed').textContent = 'Velocidad: ' + scene3d.toggleSpeed(); };
   $('#btnInside').onclick = function () { var ag = (selected && byId(selected)) || byId('cotiz'); enterOffice(ag.id); toast('Dentro de la oficina: arrastra para mirar, rueda o pellizco para acercar'); };
-  if (window.__EVR_TEST__) window.__planetTest = { select: selectPlanet, term: function () { var e = $('#plTerm'); return e && !e.hidden ? e.textContent : ''; }, sport: toggleSport, drone: function () { return { on: DRONING, sport: DRONING_SPORT, mode: $('#drMode').textContent, fx: $('#drFx').style.opacity }; } };
+  if (window.__EVR_TEST__) window.__planetTest = { uni: function () { deselect(); scene3d.universeView(); }, select: selectPlanet, term: function () { var e = $('#plTerm'); return e && !e.hidden ? e.textContent : ''; }, sport: toggleSport, drone: function () { return { on: DRONING, sport: DRONING_SPORT, mode: $('#drMode').textContent, fx: $('#drFx').style.opacity }; } };
   $('#btnSky').onclick = function () { stopTour(); selected = null; selectedProject = null; selectedPlanet = null; refresh(); if (scene3d) scene3d.skyView(); };
   $('#btnRestart3d').onclick = function () { if (scene3d) { scene3d.restart(); toast('Vista 3D reiniciada'); } else $('#flatRetry').click(); };
   $('#btnMore').onclick = function () { $('.tools').classList.toggle('open'); };
@@ -3576,13 +3622,13 @@ details.done > summary { cursor: pointer; margin-top: 16px; font: 500 10.5px/1.3
     var el = $('#score'); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
     return score;
   }
-  function savePrefs() { try { localStorage.setItem('evr.ui', JSON.stringify({ v: 2, voice: VOICE.on, mic: VOICE.micOk, roster: rosterOpen, panel: panelOpen, bg: bgPref, score: score, q: qualityPref, sound: ALARM.sound, notify: ALARM.notify, jarvis: PREFS.jarvis !== false, cine: PREFS.cine !== false, lastSeen: PREFS.lastSeen || 0, snap: PREFS.snap || null, lastBackup: PREFS.lastBackup || 0, calls: PREFS.calls !== false, always: PREFS.always === true, send: PREFS.send !== false, holo: HOLO.on, jeng: JENG.mode })); } catch (e) {} }
+  function savePrefs() { try { localStorage.setItem('evr.ui', JSON.stringify({ v: 2, voice: VOICE.on, mic: VOICE.micOk, roster: rosterOpen, panel: panelOpen, bg: bgPref, score: score, q: qualityPref, sound: ALARM.sound, notify: ALARM.notify, jarvis: PREFS.jarvis !== false, cine: PREFS.cine !== false, lastSeen: PREFS.lastSeen || 0, snap: PREFS.snap || null, lastBackup: PREFS.lastBackup || 0, calls: PREFS.calls !== false, always: PREFS.always === true, send: PREFS.send !== false, holo: HOLO.on, jeng: JENG.mode, intro: PREFS.intro })); } catch (e) {} }
   function applyUi() {
     var app = $('#app'); app.classList.toggle('noroster', !rosterOpen); app.classList.toggle('nopanel', !panelOpen); app.classList.toggle('zen', zen);
     $('#score').textContent = '☄ ' + score; savePrefs();
   }
   var BG_LABEL = { espacio: 'Espacio', noche: 'Noche', amanecer: 'Amanecer' }, BG_ORDER = ['espacio', 'noche', 'amanecer'];
-  var Q_LABEL = { auto: 'automática', alta: 'alta', media: 'media', baja: 'baja' }, Q_ORDER = ['auto', 'alta', 'media', 'baja'];
+  var Q_LABEL = { auto: 'automática', alta: 'alta', media: 'media', baja: 'baja', ultra: 'ultra (nítida)' }, Q_ORDER = ['auto', 'alta', 'ultra', 'media', 'baja'];
   $('#btnQuality').textContent = 'Calidad: ' + Q_LABEL[qualityPref];
   $('#btnQuality').onclick = function () { qualityPref = Q_ORDER[(Q_ORDER.indexOf(qualityPref) + 1) % Q_ORDER.length]; if (scene3d) scene3d.setQuality(qualityPref); $('#btnQuality').textContent = 'Calidad: ' + Q_LABEL[qualityPref]; savePrefs(); };
   $('#btnBg').textContent = 'Fondo: ' + BG_LABEL[bgPref];
@@ -6642,7 +6688,7 @@ details.done > summary { cursor: pointer; margin-top: 16px; font: 500 10.5px/1.3
     })();
 
     /* ---- Cámara ---- */
-    var HOME = { r: 142, ty: 54 }, SHIFT = 0, minR = 20, OFFICE_ON = false;
+    var UNIKEEP = false, HOME = { r: 142, ty: 54 }, SHIFT = 0, minR = 20, OFFICE_ON = false;
     var cam = { tx: 0, tz: 0, gtx: 0, gtz: 0, th: 0.8, ph: 1.42, gph: null, follow: null, r: HOME.r, ty: HOME.ty, gr: HOME.r, gty: HOME.ty };
     function applyShift(snap) {
       var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
@@ -6694,7 +6740,7 @@ details.done > summary { cursor: pointer; margin-top: 16px; font: 500 10.5px/1.3
       renderer.setSize(w, h, false); if (CINE.composer) { CINE.composer.setPixelRatio(renderer.getPixelRatio()); CINE.composer.setSize(w, h); } camera.aspect = w / h; camera.fov = w / h < 0.8 ? 60 : 40;
       applyShift(true);
       HOME.r = w / h < 0.8 ? 178 : 158; HOME.ty = w / h < 0.8 ? 56 : 58;
-      if (!selected) { cam.gr = HOME.r; cam.gty = HOME.ty; }
+      if (!selected && !UNIKEEP) { cam.gr = HOME.r; cam.gty = HOME.ty; }
     }
     new ResizeObserver(layout).observe(stage); layout(); layoutReady = true; setTimeout(cineUpdate, 2500); cam.r = cam.gr; cam.ty = cam.gty;
 
@@ -6703,7 +6749,7 @@ details.done > summary { cursor: pointer; margin-top: 16px; font: 500 10.5px/1.3
       if (DR.on) { if (drone) drone.ptr('down', e); return; }
       if (WALK.on) { walkPtr('down', e); return; }
       canvas.setPointerCapture(e.pointerId); ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
-      drag = { x: e.clientX, y: e.clientY, moved: 0 }; cam.gph = null; cam.follow = null; stopTour();
+      drag = { x: e.clientX, y: e.clientY, moved: 0 }; cam.gph = null; cam.follow = null; UNIKEEP = false; stopTour();
       var ks = Object.keys(ptrs); if (ks.length === 2) pinch = Math.hypot(ptrs[ks[0]].x - ptrs[ks[1]].x, ptrs[ks[0]].y - ptrs[ks[1]].y);
     });
     var lastHover = 0;
@@ -6910,6 +6956,7 @@ details.done > summary { cursor: pointer; margin-top: 16px; font: 500 10.5px/1.3
       applyShift(false);
       var k = 1 - Math.pow(0.002, dt); holoUpdate(clockT, tier); if (tier < 3 || true) jvUpdate(clockT, dt, tier);
       cam.r += (cam.gr - cam.r) * k * 0.7; cam.ty += (cam.gty - cam.ty) * k * 0.7; cam.tx += (cam.gtx - cam.tx) * k * 0.7; cam.tz += (cam.gtz - cam.tz) * k * 0.7;
+      var fogT = cam.r > 480 ? Math.max(0.00035, 0.00135 * (480 / cam.r) * (480 / cam.r)) : 0.0027; scene.fog.density += (fogT - scene.fog.density) * Math.min(1, dt * 3);
       if (cam.gph != null) { cam.ph += (cam.gph - cam.ph) * k * 0.6; if (Math.abs(cam.gph - cam.ph) < 0.004) cam.gph = null; }
       var sp = Math.sin(cam.ph);
       if (window.__evrTest && window.__evrTest.nan) { cam.th = NaN; window.__evrTest.nan = false; }
@@ -7437,8 +7484,8 @@ details.done > summary { cursor: pointer; margin-top: 16px; font: 500 10.5px/1.3
       walkInfo: walkInfo,
       walkTest: function (o) { if (o.keys) WALK.keys = o.keys; if (o.goto) { WALK.go = { x: o.goto[0], z: o.goto[1] }; } if (o.yaw != null) WALK.yaw = o.yaw; if (o.pitch != null) WALK.pitch = o.pitch; if (o.at) { WALK.x = o.at[0]; WALK.z = o.at[1]; } return walkInfo(); },
       walkOk: function (x, z) { return wOk(x, z); },
-      focus: function (a, fromTour) { if (a.annex) { cam.gtx = a.annex.x; cam.gtz = a.annex.z; cam.gty = a.y + 1.6; cam.gph = 1.25; cam.follow = { deskAng: a.annex.camAng }; cam.gr = window.innerWidth > 860 ? 36 : 50; if (!fromTour) { a.v.lastGreet = -99; greetAgent(a); } return; } cam.gtx = Math.cos(a.deskAng) * 4.5; cam.gtz = Math.sin(a.deskAng) * 4.5; cam.gty = a.y + 2; cam.gph = 1.3; cam.follow = a; cam.gr = window.innerWidth > 860 ? 44 : 58; if (!fromTour) { a.v.lastGreet = -99; greetAgent(a); } },
-      home: function () { cam.gtx = 0; cam.gtz = 0; cam.gty = HOME.ty; cam.gr = HOME.r; cam.gph = 1.42; cam.follow = null; },
+      focus: function (a, fromTour) { UNIKEEP = false; if (a.annex) { cam.gtx = a.annex.x; cam.gtz = a.annex.z; cam.gty = a.y + 1.6; cam.gph = 1.25; cam.follow = { deskAng: a.annex.camAng }; cam.gr = window.innerWidth > 860 ? 36 : 50; if (!fromTour) { a.v.lastGreet = -99; greetAgent(a); } return; } cam.gtx = Math.cos(a.deskAng) * 4.5; cam.gtz = Math.sin(a.deskAng) * 4.5; cam.gty = a.y + 2; cam.gph = 1.3; cam.follow = a; cam.gr = window.innerWidth > 860 ? 44 : 58; if (!fromTour) { a.v.lastGreet = -99; greetAgent(a); } },
+      home: function () { UNIKEEP = false; cam.gtx = 0; cam.gtz = 0; cam.gty = HOME.ty; cam.gr = HOME.r; cam.gph = 1.42; cam.follow = null; },
       setHolo: function (on) { HOLO.on = !!on; holoG.visible = HOLO.on; },
       handMove: function (dth, dph, zf, dty) {
         cam.follow = null; cam.gph = null; stopTour();
@@ -7483,12 +7530,13 @@ details.done > summary { cursor: pointer; margin-top: 16px; font: 500 10.5px/1.3
       bgMode: function () { return bgMode; },
       setPlanetAlert: function (on) { planetAlert = !!on; },
       setTokenLevel: function (lv, pct) { sunLevel = lv; sunPct = pct || 0; },
-      skyView: function () { cam.follow = null; cam.gtx = 0; cam.gtz = 0; cam.gty = 78; cam.gph = 1.6; cam.gr = window.innerWidth > 860 ? 240 : 270; },
-      focusPlanet: function (id) { var o = planetObjs[id]; if (!o) return; cam.follow = { ang: o.az + Math.PI }; cam.gtx = 0; cam.gtz = 0; cam.gty = id === 'tokens' ? 110 : 80; cam.gph = id === 'tokens' ? 1.6 : 1.48; cam.gr = window.innerWidth > 860 ? 175 : 210; },
-      focusProject: function (p) { var m = projMarks[p.id]; if (!m) return; cam.follow = null; cam.gtx = m.x; cam.gtz = m.z; cam.gty = 9; cam.gph = 1.12; cam.gr = window.innerWidth > 860 ? 70 : 95; },
-      cityView: function () { cam.follow = null; cam.gtx = 0; cam.gtz = 0; cam.gty = 10; cam.gph = 0.95; cam.gr = window.innerWidth > 860 ? 400 : 440; },
+      universeView: function () { UNIKEEP = true; cam.follow = null; cam.gtx = 0; cam.gtz = 0; cam.gty = 120; cam.gph = 1.2; cam.gr = 1000; },
+      skyView: function () { UNIKEEP = false; cam.follow = null; cam.gtx = 0; cam.gtz = 0; cam.gty = 78; cam.gph = 1.6; cam.gr = window.innerWidth > 860 ? 240 : 270; },
+      focusPlanet: function (id) { UNIKEEP = false; var o = planetObjs[id]; if (!o) return; cam.follow = { ang: o.az + Math.PI }; cam.gtx = 0; cam.gtz = 0; cam.gty = id === 'tokens' ? 110 : 80; cam.gph = id === 'tokens' ? 1.6 : 1.48; cam.gr = window.innerWidth > 860 ? 175 : 210; },
+      focusProject: function (p) { UNIKEEP = false; var m = projMarks[p.id]; if (!m) return; cam.follow = null; cam.gtx = m.x; cam.gtz = m.z; cam.gty = 9; cam.gph = 1.12; cam.gr = window.innerWidth > 860 ? 70 : 95; },
+      cityView: function () { UNIKEEP = false; cam.follow = null; cam.gtx = 0; cam.gtz = 0; cam.gty = 10; cam.gph = 0.95; cam.gr = window.innerWidth > 860 ? 400 : 440; },
       toggleCity: function () { setCity(!cityFull); return cityFull ? 'completa' : 'tenue'; },
-      setQuality: function (q) { qualityPref = q; tier = { alta: 0, media: 1, baja: 3, auto: 0 }[q] || 0; fFrames = 0; fWinStart = performance.now(); tStart = performance.now(); applyTier(); return q; },
+      setQuality: function (q) { qualityPref = q; dprMax = q === 'ultra' ? Math.min(Math.max((window.devicePixelRatio || 1) * 1.5, 2.5), 3) : Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2); tier = { alta: 0, ultra: 0, media: 1, baja: 3, auto: 0 }[q] || 0; fFrames = 0; fWinStart = performance.now(); tStart = performance.now(); applyTier(); return q; },
       toggleCine: function () { CINE.want = !CINE.want; if (!CINE.want) CINE.on = false; cineUpdate(); layout(); return CINE.want; },
       cineOn: function () { return CINE.on; },
       trafficInfo: function () { return traffic.counts(); },

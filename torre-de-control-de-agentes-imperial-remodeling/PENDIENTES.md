@@ -206,3 +206,11 @@
 - **Comandos en vivo en los planetas**: al tocar un planeta (Tierra, Marte, Saturno, Júpiter, Neptuno, Venus, Sol) aparece una consola «● EN VIVO» con los comandos que los agentes le mandan a la ciudad (notas de memoria, alertas, tareas, obras, publicaciones, energía y el estado de cada agente), y un rayo de paquetes de datos viaja del planeta a la torre. Se arma con los datos reales de la torre.
 - Probado con Playwright (Chromium con renderizado por software): consola, rayo, Sport on/off con F y con el botón, velocidad y efectos.
 - **Gráficos**: no se usó KitBash3D. Su sitio no es accesible desde este entorno y sus modelos de calidad son de pago o con licencia que no permite redistribuirlos dentro de una página; además pesan demasiado para una sola página. Todo lo nuevo es procedural y gratis. Si quieres modelos reales, las fuentes gratuitas con licencia CC0 son Quaternius, Kenney y Poly Haven.
+
+## Intro con Jarvis, calidad ultra y toma del universo (v72)
+- Al abrir la torre ya **no aparecen todos los carteles**: se ve una **toma de todo el universo** (la ciudad como un disco con los planetas alrededor) y **Jarvis cuenta el resumen** con subtítulos. Solo aparece, uno por uno, lo que **hay que arreglar o revisar** (la cámara se acerca a ese agente y se abre su ficha). Al terminar vuelve la vista normal y Jarvis queda minimizado.
+- Botones **Saltar intro** y **No volver a mostrar**; **🎬 Intro** la repite cuando quieras. Sin voz, avanza sola con subtítulos.
+- La niebla se adapta a la distancia para que la ciudad se vea desde lejos.
+- **Calidad: ultra (nítida)** en el botón de calidad: dibuja a 2.5–3x de resolución en pantallas potentes (más nitidez, más consumo).
+- Probado con Playwright: la intro corre y termina, saltar, repetir, no volver a mostrar, y la toma del universo. No se probó la fluidez en una tarjeta gráfica real.
+- Nitidez «tipo KitBash3D»: esos modelos no se pueden incrustar (el sitio no es accesible desde este entorno y la licencia no permite redistribuirlos). Para ese nivel habría que bajar un kit gratuito, convertirlo a un archivo ligero y cargarlo aparte.
