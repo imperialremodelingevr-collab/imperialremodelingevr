@@ -5,6 +5,16 @@
 export const SITE = 'https://www.imperialremodelingevr.com'
 
 export const ROUTES = {
+  '/privacy': {
+    en: {
+      title: 'Privacy Notice | Imperial Remodeling EVR',
+      desc: 'How Imperial Remodeling EVR collects, uses and protects your data, and how to exercise your privacy rights.',
+    },
+    es: {
+      title: 'Aviso de privacidad | Imperial Remodeling EVR',
+      desc: 'Cómo Imperial Remodeling EVR recoge, usa y protege tus datos, y cómo ejercer tus derechos de privacidad.',
+    },
+  },
   '/': {
     en: {
       title: 'Imperial Remodeling EVR | Kitchen & Bathroom Remodeling in Dallas–Fort Worth',

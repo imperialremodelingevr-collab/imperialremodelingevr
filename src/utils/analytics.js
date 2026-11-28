@@ -1,12 +1,15 @@
-// Medicion: de donde llegan los clientes y que hacen.
-// - Atribucion propia (UTM / referencia): se guarda al primer contacto y viaja con el formulario.
-// - Google Analytics 4 es OPCIONAL: solo se activa si el build trae VITE_GA_ID (ej. G-XXXXXXXXXX).
+// Medicion: de donde llegan los clientes y que hacen. TODO esto esta BLOQUEADO hasta que el visitante acepte la analitica
+// (ver utils/consent.js). Sin aceptacion no se guarda nada ni se carga ningun script de terceros.
+// - Atribucion propia (UTM / referencia): se guarda con consentimiento y viaja con el formulario.
+// - Google Analytics 4 es OPCIONAL: solo se activa si el build trae VITE_GA_ID (ej. G-XXXXXXXXXX) y el visitante acepto.
+import { hasAnalytics, hasMarketing, eraseGoogleCookies } from './consent'
 const GA_ID = import.meta.env.VITE_GA_ID
 const KEY = 'imp_attr'
 const MAX_AGE = 30 * 24 * 3600 * 1000
 const PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid']
 
 export function captureAttribution() {
+  if (!hasAnalytics()) return
   try {
     const old = JSON.parse(localStorage.getItem(KEY) || 'null')
     const p = new URLSearchParams(location.search)
@@ -21,6 +24,7 @@ export function captureAttribution() {
 }
 
 export function getAttribution() {
+  if (!hasAnalytics()) return {}
   try {
     const d = JSON.parse(localStorage.getItem(KEY) || 'null')
     if (!d) return {}
@@ -32,11 +36,18 @@ export function getAttribution() {
 }
 
 export function initAnalytics() {
-  if (!GA_ID || window.gtag) return
+  if (!GA_ID || !hasAnalytics()) return
+  window['ga-disable-' + GA_ID] = false
+  if (window.gtag) {
+    window.gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: hasMarketing() ? 'granted' : 'denied', ad_user_data: hasMarketing() ? 'granted' : 'denied', ad_personalization: hasMarketing() ? 'granted' : 'denied' })
+    return
+  }
   window.dataLayer = window.dataLayer || []
   window.gtag = function () {
     window.dataLayer.push(arguments)
   }
+  // Modo de consentimiento: todo denegado por defecto; solo se concede lo que el visitante acepto
+  window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: hasMarketing() ? 'granted' : 'denied', ad_user_data: hasMarketing() ? 'granted' : 'denied', ad_personalization: hasMarketing() ? 'granted' : 'denied' })
   // El script de Google se pide DESPUÉS de que la página cargó y el navegador está libre (no compite con el contenido)
   const load = () => {
     const s = document.createElement('script')
@@ -48,12 +59,24 @@ export function initAnalytics() {
   if (document.readyState === 'complete') later()
   else window.addEventListener('load', later, { once: true })
   window.gtag('js', new Date())
-  window.gtag('config', GA_ID, { anonymize_ip: true, send_page_view: false })
+  window.gtag('config', GA_ID, { anonymize_ip: true, send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false })
+}
+
+/** Si el visitante retira el consentimiento: se apaga Google, se borran sus cookies y la atribucion guardada. */
+export function stopAnalytics() {
+  if (GA_ID) window['ga-disable-' + GA_ID] = true
+  if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
+  eraseGoogleCookies()
+  try {
+    localStorage.removeItem(KEY)
+  } catch {
+    /* ignorar */
+  }
 }
 
 export function track(name, params = {}) {
   try {
-    if (window.gtag) window.gtag('event', name, params)
+    if (window.gtag && hasAnalytics()) window.gtag('event', name, params)
   } catch {
     /* ignorar */
   }

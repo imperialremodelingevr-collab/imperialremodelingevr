@@ -12,6 +12,7 @@ const AboutPage = lazy(() => import('./pages/AboutPage'))
 const GalleryPage = lazy(() => import('./pages/GalleryPage'))
 const ReviewsPage = lazy(() => import('./pages/ReviewsPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'))
 import { useReveal } from './hooks/useReveal'
 import { useFx } from './hooks/useFx'
 import { useSeo } from './hooks/useSeo'
@@ -19,17 +20,30 @@ import { useMotion } from './hooks/useMotion'
 import SoundToggle from './components/SoundToggle'
 import { useEffect } from 'react'
 import PageSkeleton from './components/PageSkeleton'
-import { captureAttribution, initAnalytics, installClickTracking } from './utils/analytics'
+import { captureAttribution, initAnalytics, installClickTracking, stopAnalytics } from './utils/analytics'
+import ConsentBanner from './components/ConsentBanner'
+import { hasAnalytics } from './utils/consent'
 
 export default function App() {
   useReveal()
   useFx()
   useSeo()
   useMotion()
+  // Todo lo que rastrea queda BLOQUEADO hasta que el visitante acepte; si retira el permiso, se apaga y se borra.
   useEffect(() => {
-    captureAttribution()
-    initAnalytics()
-    return installClickTracking()
+    const apply = () => {
+      if (hasAnalytics()) {
+        captureAttribution()
+        initAnalytics()
+      } else stopAnalytics()
+    }
+    apply()
+    window.addEventListener('imp-consent', apply)
+    const off = installClickTracking()
+    return () => {
+      window.removeEventListener('imp-consent', apply)
+      off()
+    }
   }, [])
 
   return (
@@ -46,6 +60,7 @@ export default function App() {
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/reviews" element={<ReviewsPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         </Suspense>
@@ -53,6 +68,7 @@ export default function App() {
       <Footer />
       <WhatsAppFloat />
       <SoundToggle />
+      <ConsentBanner />
     </>
   )
 }

@@ -1,0 +1,30 @@
+/* Aviso de consentimiento y pagina de privacidad. Aceptar y rechazar son identicos en tamano, color y peso. */
+.consent { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 2147483000; display: flex; justify-content: center; pointer-events: none; }
+.consent-body { pointer-events: auto; width: min(760px, 100%); max-height: min(86vh, 640px); overflow: auto; padding: 18px 20px; background: #ffffff; color: #0d1b3d; border: 2px solid #0d1b3d; border-radius: 10px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.consent-body h2 { margin: 0 0 6px; font-size: 18px; color: #0d1b3d; }
+.consent-body p { margin: 0 0 12px; color: #1f2a44; }
+.consent-body a { color: #b22234; text-decoration: underline; }
+.consent-opts { display: grid; gap: 10px; margin: 6px 0 14px; }
+.consent-opt { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1px solid #c9cfdc; border-radius: 8px; cursor: pointer; }
+.consent-opt input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: #0d1b3d; }
+.consent-opt b { display: block; }
+.consent-opt small { display: block; color: #3b4660; font-size: 13px; line-height: 1.4; }
+.consent-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.consent-btn { flex: 1 1 150px; min-height: 46px; padding: 10px 16px; font: 600 15px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #ffffff; background: #0d1b3d; border: 2px solid #0d1b3d; border-radius: 8px; cursor: pointer; }
+.consent-btn:hover { background: #1a2d5c; }
+.consent-btn:focus-visible, .consent-opt input:focus-visible { outline: 3px solid #b22234; outline-offset: 2px; }
+.consent-btn[disabled] { opacity: 0.6; cursor: default; }
+.consent-link { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.privacy-page { max-width: 860px; margin: 0 auto; padding: 150px 22px 70px; color: #0d1b3d; font: 16px/1.65 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.privacy-page h1 { font-size: 34px; margin: 0 0 4px; }
+.privacy-page h2 { font-size: 20px; margin: 28px 0 8px; }
+.privacy-date { color: #3b4660; margin: 0 0 18px; }
+.privacy-page ul { padding-left: 22px; } .privacy-page li { margin: 6px 0; }
+.privacy-box { margin-top: 30px; padding: 18px 20px; border: 2px solid #0d1b3d; border-radius: 10px; background: #f6f6f1; }
+.privacy-box form { display: grid; gap: 12px; position: relative; } .privacy-box label { display: grid; gap: 4px; font-weight: 600; }
+.privacy-box input[type='email'], .privacy-box select, .privacy-box textarea { width: 100%; box-sizing: border-box; padding: 10px; font: 16px system-ui, sans-serif; border: 1px solid #8a93a8; border-radius: 6px; background: #fff; color: #0d1b3d; }
+.privacy-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.consent-check { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; font-size: 14px; line-height: 1.45; text-transform: none; letter-spacing: 0; }
+.consent-check input { width: 20px; height: 20px; flex: none; margin-top: 1px; accent-color: #b22234; }
+.consent-check a { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) { .consent-body { animation: consent-in 0.25s ease-out; } @keyframes consent-in { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } } }

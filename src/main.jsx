@@ -7,6 +7,7 @@ import './styles/fonts.css'
 import './styles/original.css'
 import './styles/luxury.css'
 import './styles/skeleton.css'
+import './styles/consent.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

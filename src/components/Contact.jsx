@@ -3,6 +3,9 @@ import { getAttribution, track } from '../utils/analytics'
 import Mask from './Mask'
 import { useLanguage } from '../context/LanguageContext'
 import { useT } from '../hooks/useT'
+import { Link } from 'react-router-dom'
+import { UI } from '../i18n/privacy'
+import { POLICY_VERSION } from '../utils/consent'
 
 const EMAIL = 'velez@imperialremodelingevr.com'
 const PHONE = '214-517-1951'
@@ -21,9 +24,11 @@ export default function Contact() {
   const { lang } = useLanguage()
   const { t } = useT()
   const [status, setStatus] = useState('idle')
-  const [form, setForm] = useState({ name: '', phone: '', email: '', service: '', message: '', website: '' })
+  const empty = { name: '', phone: '', email: '', service: '', message: '', website: '', ageOk: false, marketingOk: false }
+  const [form, setForm] = useState(empty)
+  const pv = UI[lang] || UI.en
 
-  const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+  const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
 
   const onSubmit = async (e) => {
     e.preventDefault()
@@ -33,12 +38,12 @@ export default function Contact() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, lang, attribution: getAttribution(), page: location.pathname }),
+        body: JSON.stringify({ ...form, lang, attribution: getAttribution(), page: location.pathname, policy: POLICY_VERSION }),
       })
       if (!res.ok) throw new Error('fail')
       setStatus('success')
       track('generate_lead', { service: form.service, lang })
-      setForm({ name: '', phone: '', email: '', service: '', message: '', website: '' })
+      setForm(empty)
     } catch {
       setStatus('error')
     }
@@ -101,6 +106,19 @@ export default function Contact() {
             <textarea name="message" rows={3} value={form.message} onChange={onChange} required maxLength={2000} />
             <input type="text" name="website" value={form.website} onChange={onChange} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
           </div>
+          <label className="consent-check">
+            <input type="checkbox" name="ageOk" checked={form.ageOk} onChange={onChange} required />
+            <span>{pv.fAge}</span>
+          </label>
+          <label className="consent-check">
+            <input type="checkbox" name="marketingOk" checked={form.marketingOk} onChange={onChange} />
+            <span>{pv.fMarketing}</span>
+          </label>
+          <p className="consent-check" style={{ marginTop: 0 }}>
+            <span>
+              {pv.fPrivacyPre} <Link to="/privacy">{pv.fPrivacyAck}</Link>.
+            </span>
+          </p>
           <button
             type="submit"
             className="submit"

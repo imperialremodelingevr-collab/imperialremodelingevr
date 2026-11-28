@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useT } from '../hooks/useT'
 import { img } from '../utils/images'
+import { UI } from '../i18n/privacy'
+import { openConsentSettings } from '../utils/consent'
 
 export default function Footer() {
-  const { t } = useT()
+  const { t, lang } = useT()
+  const pv = UI[lang] || UI.en
 
   return (
     <footer>
@@ -52,6 +55,12 @@ export default function Footer() {
       <div className="fwrap-bottom">
         <div className="ftxt">{t('ftrCopy')}</div>
         <div className="ftxt">{t('ftrServing')}</div>
+        <div className="ftxt">
+          <Link to="/privacy">{pv.fPrivacy}</Link> ·{' '}
+          <button type="button" className="consent-link" onClick={openConsentSettings}>
+            {pv.fPrefs}
+          </button>
+        </div>
       </div>
     </footer>
   )

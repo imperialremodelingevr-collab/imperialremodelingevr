@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import { Resend } from 'resend'
+import { THREE_YEARS, fingerprint, ipTag, storeRecord } from './_shared.js'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
@@ -157,7 +158,7 @@ export default async function handler(req, res) {
 
   if (rateLimited(clientIp(req))) {
     res.setHeader('Retry-After', String(Math.ceil(WINDOW_MS / 1000)))
-    console.warn('[security] rate limit', { ip: clientIp(req) })
+    console.warn('[security] rate limit', { ip: ipTag(req) })
     return res.status(429).json({ error: 'Too many requests' })
   }
 
@@ -173,7 +174,7 @@ export default async function handler(req, res) {
 
   // Trampa para robots: el campo "website" está oculto para personas; si viene lleno, fingimos éxito y no enviamos nada
   if (body.website) {
-    console.warn('[security] honeypot', { ip: clientIp(req) })
+    console.warn('[security] honeypot', { ip: ipTag(req) })
     return res.status(200).json({ success: true })
   }
 
@@ -185,13 +186,27 @@ export default async function handler(req, res) {
   const lang = body.lang === 'es' ? 'es' : 'en'
   const attribution = body.attribution && typeof body.attribution === 'object' ? body.attribution : {}
   const page = oneLine(body.page, 160)
+  const ageOk = body.ageOk === true
+  const marketingOk = body.marketingOk === true
+  const policy = oneLine(body.policy, 10)
 
   if (!name || !email || !phone || !service || !message) {
     return res.status(400).json({ error: 'Missing required fields' })
   }
+  // Menores: solo un adulto (o un padre/tutor) puede enviar el formulario
+  if (!ageOk) {
+    return res.status(400).json({ error: 'Adult confirmation required' })
+  }
   if (!EMAIL_RE.test(email) || !PHONE_RE.test(phone) || !SERVICES.includes(service)) {
-    console.warn('[security] validación fallida', { ip: clientIp(req) })
+    console.warn('[security] validación fallida', { ip: ipTag(req) })
     return res.status(400).json({ error: 'Invalid fields' })
+  }
+
+  const consentAt = new Date().toISOString()
+  if (marketingOk) {
+    const rec = { type: 'marketing-optin', at: consentAt, policy, lang, emailHash: fingerprint(email), ipHash: fingerprint(clientIp(req)) }
+    console.log('[consent]', JSON.stringify(rec))
+    await storeRecord(`marketing:${rec.emailHash}:${consentAt}`, rec, THREE_YEARS)
   }
 
   const logoPath = path.join(process.cwd(), 'public', 'logo.png')
@@ -257,6 +272,14 @@ export default async function handler(req, res) {
               <tr>
                 <td style="padding: 10px 0; font-weight: bold;">Entró por:</td>
                 <td style="padding: 10px 0;">${entrada}</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px 0; font-weight: bold;">Mayor de 18:</td>
+                <td style="padding: 10px 0;">Confirmado por quien envía (${consentAt})</td>
+              </tr>
+              <tr>
+                <td style="padding: 10px 0; font-weight: bold;">Marketing:</td>
+                <td style="padding: 10px 0;">${marketingOk ? 'SÍ aceptó recibir ofertas (' + consentAt + ', aviso ' + escapeHtml(policy || 'n/d') + ')' : 'NO — solo contactar por esta solicitud'}</td>
               </tr>
             </table>
             <h3 style="margin-top: 28px; margin-bottom: 12px;">Mensaje:</h3>
