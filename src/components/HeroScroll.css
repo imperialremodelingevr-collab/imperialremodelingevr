@@ -1,0 +1,55 @@
+/* Portada con video ligado al scroll.
+   .hv-wrap (alto = SCROLL_HEIGHT en Hero.jsx) da el recorrido de scroll;
+   la portada queda fija (sticky) mientras el video avanza. */
+
+/* La regla global "overflow-x: hidden" en html/body convierte a body en contenedor
+   de scroll y rompe el sticky. "clip" recorta igual sin crear contenedor de scroll. */
+html body {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.hv-wrap {
+  position: relative;
+}
+
+.hv-wrap > .hero-v2 {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Video a pantalla completa, recortado al centro en cualquier pantalla */
+.hv-wrap .hv-video {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Barra de progreso un poco mas arriba para no quedar debajo del boton de sonido */
+.hv-wrap .hv-timeline {
+  bottom: 96px;
+}
+
+/* La barra ya no es arrastrable: solo muestra el avance del video */
+.hv-wrap .hv-track {
+  cursor: default;
+}
+
+.hv-wrap .hv-scroll-hint {
+  display: inline-block;
+  font-size: 15px;
+  letter-spacing: 0;
+  animation: hvBob 2s ease-in-out infinite;
+}
+
+@keyframes hvBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-wrap .hv-scroll-hint { animation: none; }
+}
