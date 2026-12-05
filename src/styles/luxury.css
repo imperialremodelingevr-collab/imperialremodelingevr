@@ -409,7 +409,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 640px) { .pj-grid, .pj-reviews { grid-template-columns: 1fr; } }
 
 /* ===== Portada con recorrido REAL (video propio siempre de fondo) ===== */
-.hero-v2.real { background: #111; }
+.hero-v2.real { background: transparent; }
 .hero-v2.real .hv-veil { opacity: 1; transition: none;
   background:
     radial-gradient(58% 52% at 50% 47%, rgba(10,12,16,.58), rgba(10,12,16,.2) 72%, rgba(10,12,16,0) 100%),
