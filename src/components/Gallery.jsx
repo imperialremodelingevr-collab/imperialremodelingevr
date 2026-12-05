@@ -15,6 +15,11 @@ const CARDS = [
   { image: '/images/575d937b-40e8-4221-ba31-4831e235dcf5.jpg', num: '06', nameKey: 'galCard8Name', metaKey: 'g8' },
   { image: '/images/real-sala.jpg', num: '07', nameKey: 'galCard9Name', metaKey: 'g9' },
   { image: '/images/real-bar.jpg', num: '08', nameKey: 'galCard10Name', metaKey: 'g10' },
+  { image: '/images/casa-sala.webp', num: '09', nameKey: 'galCard11Name', metaKey: 'g11' },
+  { image: '/images/casa-entrada.webp', num: '10', nameKey: 'galCard12Name', metaKey: 'g12' },
+  { image: '/images/casa-chimenea.webp', num: '11', nameKey: 'galCard13Name', metaKey: 'g13' },
+  { image: '/images/casa-cocina.webp', num: '12', nameKey: 'galCard14Name', metaKey: 'g14' },
+  { image: '/images/casa-patio.webp', num: '13', nameKey: 'galCard15Name', metaKey: 'g15' },
 ]
 
 function getRelativeIndex(index, activeIndex, total) {

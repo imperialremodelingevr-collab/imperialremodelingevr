@@ -46,6 +46,41 @@ export const PROJECTS = [
     desc: { es: 'Escalera con piso tipo madera y zoclo blanco.', en: 'Staircase with wood-look flooring and white baseboards.' },
     alt: { es: 'Escalera con piso tipo madera nuevo', en: 'Staircase with new wood-look flooring' },
   },
+  {
+    img: '/images/casa-sala.webp',
+    tag: { es: 'Remodelación', en: 'Remodel' },
+    title: { es: 'Sala amplia con molduras', en: 'Open living room with wall molding' },
+    desc: { es: 'Sala con piso de madera, molduras blancas y ventanas al frente.', en: 'Living room with wood-look flooring, white molding and front windows.' },
+    alt: { es: 'Sala amplia con piso de madera y molduras blancas', en: 'Open living room with wood-look flooring and white molding' },
+  },
+  {
+    img: '/images/casa-entrada.webp',
+    tag: { es: 'Remodelación', en: 'Remodel' },
+    title: { es: 'Entrada con pared de listones', en: 'Entry with slat accent wall' },
+    desc: { es: 'Pared de listones de madera color nogal junto a la puerta de entrada.', en: 'Walnut-tone wood-slat wall beside the entry door.' },
+    alt: { es: 'Entrada con pared de listones de madera color nogal', en: 'Entry with walnut-tone wood-slat wall' },
+  },
+  {
+    img: '/images/casa-chimenea.webp',
+    tag: { es: 'Remodelación', en: 'Remodel' },
+    title: { es: 'Chimenea de pared y puertas al patio', en: 'Wall fireplace and patio doors' },
+    desc: { es: 'Chimenea empotrada en pared gris y puertas de cristal hacia el patio.', en: 'Recessed fireplace in a gray wall with glass doors to the patio.' },
+    alt: { es: 'Sala con chimenea de pared gris y puertas de cristal', en: 'Living room with gray wall fireplace and glass doors' },
+  },
+  {
+    img: '/images/casa-cocina.webp',
+    tag: { es: 'Cocina', en: 'Kitchen' },
+    title: { es: 'Cocina blanca con ventanas', en: 'White kitchen with windows' },
+    desc: { es: 'Gabinetes blancos, encimera clara y fregadero de acero.', en: 'White cabinets, light countertops and a stainless steel sink.' },
+    alt: { es: 'Cocina con gabinetes blancos y fregadero de acero', en: 'White kitchen with stainless steel sink' },
+  },
+  {
+    img: '/images/casa-patio.webp',
+    tag: { es: 'Remodelación', en: 'Remodel' },
+    title: { es: 'Vista al patio desde la sala', en: 'View to the patio from the living room' },
+    desc: { es: 'Puertas de cristal con marco blanco que dan al patio cubierto.', en: 'White-framed glass doors opening to the covered patio.' },
+    alt: { es: 'Puertas de cristal con marco blanco que dan al patio', en: 'White-framed glass doors opening to the patio' },
+  },
 ]
 
 /**
