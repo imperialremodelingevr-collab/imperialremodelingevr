@@ -1,0 +1,70 @@
+.cv-sec {
+  background: #0d1b2a;
+  color: #fff;
+  padding: 80px 20px;
+  overflow-x: clip;
+}
+
+.cv-in {
+  max-width: 1100px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.cv-head h2 {
+  color: #fff;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin: 0.4rem 0 0.6rem;
+  line-height: 1.15;
+}
+
+.cv-head p {
+  color: #e6ebf2;
+  opacity: 0.9;
+  max-width: 640px;
+  line-height: 1.5;
+}
+
+.cv-kicker {
+  color: #f5a623;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cv-frame {
+  margin-top: 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.cv-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+  background: #000;
+}
+
+.cv-tags {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cv-tags li {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(245, 166, 35, 0.6);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .cv-sec { padding: 60px 16px; }
+}
