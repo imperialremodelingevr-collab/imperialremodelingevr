@@ -397,6 +397,12 @@ html.lenis, html.lenis body { height: auto; }
   font: 700 11px/1 'Inter', sans-serif; letter-spacing: .16em; text-transform: uppercase; }
 .pj-real { position: absolute; left: 14px; bottom: 14px; padding: 5px 10px; background: rgba(20,22,26,.62); color: #fff; backdrop-filter: blur(6px);
   font: 600 10px/1 'Inter', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.pj-ba { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.pj-ba figure { margin: 0; position: relative; overflow: hidden; }
+.pj-ba img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pj-ba figcaption { position: absolute; left: 10px; top: 10px; padding: 4px 9px; background: rgba(20,22,26,.7); color: #fff; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.pj-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 0 24px 24px; }
+.pj-thumbs img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 .pj-body { padding: 22px 24px 28px; }
 .pj-body h3 { margin: 0 0 8px; font-size: 27px; line-height: 1.1; }
 .pj-body p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--lx-mute); }

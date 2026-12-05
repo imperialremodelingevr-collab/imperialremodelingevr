@@ -25,7 +25,20 @@ export default function TestimonialsSection() {
         {PROJECTS.map((p) => (
           <article key={p.img} className="pj-card">
             <div className="pj-ph">
-              <img src={p.img} alt={p.alt[L]} loading="lazy" />
+              {p.before ? (
+                <div className="pj-ba">
+                  <figure>
+                    <img src={p.before.img} alt={p.before.alt[L]} loading="lazy" />
+                    <figcaption>{t('pjBefore')}</figcaption>
+                  </figure>
+                  <figure>
+                    <img src={p.img} alt={p.alt[L]} loading="lazy" />
+                    <figcaption>{t('pjAfter')}</figcaption>
+                  </figure>
+                </div>
+              ) : (
+                <img src={p.img} alt={p.alt[L]} loading="lazy" />
+              )}
               <span className="pj-tag">{p.tag[L]}</span>
               <span className="pj-real">{t('pjReal')}</span>
             </div>
@@ -33,6 +46,13 @@ export default function TestimonialsSection() {
               <h3>{p.title[L]}</h3>
               <p>{p.desc[L]}</p>
             </div>
+            {p.gallery && p.gallery.length > 0 && (
+              <div className="pj-thumbs">
+                {p.gallery.map((g) => (
+                  <img key={g.img} src={g.img} alt={g.alt[L]} loading="lazy" />
+                ))}
+              </div>
+            )}
           </article>
         ))}
       </div>
