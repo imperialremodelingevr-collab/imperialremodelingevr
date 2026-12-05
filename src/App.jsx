@@ -4,7 +4,7 @@ import Nav from './components/Nav'
 import Footer from './components/Footer'
 import WhatsAppFloat from './components/WhatsAppFloat'
 import PageTransition from './components/PageTransition'
-import LogoWatermark from './components/LogoWatermark'
+import SiteVideo from './components/SiteVideo'
 import Home from './pages/Home'
 import ServicesPage from './pages/ServicesPage'
 import AboutPage from './pages/AboutPage'
@@ -32,7 +32,7 @@ export default function App() {
 
   return (
     <>
-      <LogoWatermark />
+      <SiteVideo />
       <TopBar />
       <Nav />
       <PageTransition>
