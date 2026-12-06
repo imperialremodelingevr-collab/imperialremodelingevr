@@ -14,12 +14,16 @@ export default function ServiceTabs() {
   const { t } = useT()
   const [i, setI] = useState(0)
   const [dir, setDir] = useState(1)
+  const [ph, setPh] = useState(0)
   const pick = (k) => {
     setDir(k >= i ? 1 : -1)
     sound.play(SND[k])
     setI(k)
+    setPh(0)
   }
   const s = SERVICES[i]
+  const photos = s.imgs || [s.img]
+  const photo = photos[ph] || s.img
 
   return (
     <section className="services svc-tabs" id="services">
@@ -49,6 +53,15 @@ export default function ServiceTabs() {
               <span>{t(x.titleKey)}</span>
             </button>
           ))}
+          {photos.length > 1 && (
+            <div className="tab-thumbs">
+              {photos.map((src, n) => (
+                <button key={src} type="button" className={n === ph ? 'on' : ''} onClick={() => setPh(n)} aria-label={`${t(s.titleKey)} ${n + 1}`}>
+                  <img src={src} alt="" loading="lazy" />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <article className={`tabs-panel fx-${FX[i]}`} key={s.num} style={{ '--dir': dir }}>
@@ -59,7 +72,7 @@ export default function ServiceTabs() {
               ))}
             </div>
           )}
-          <div className={`tp-img${s.epoxy ? ' epoxy-art' : ''}`} style={{ backgroundImage: `url("${s.img}")` }} />
+          <div className={`tp-img${s.epoxy ? ' epoxy-art' : ''}`} style={{ backgroundImage: `url("${photo}")` }} />
           <div className="tp-shade" />
           <div className="tp-body">
             <span className="tp-num">— {s.num}</span>

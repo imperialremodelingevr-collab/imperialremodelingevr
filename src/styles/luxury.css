@@ -436,3 +436,22 @@ html.lenis, html.lenis body { height: auto; }
 .about-founder figcaption { display: flex; flex-direction: column; gap: 6px; }
 .about-founder strong { font-family: var(--font-display); font-size: 28px; line-height: 1.1; color: var(--lx-text); }
 .about-founder span { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--lx-gold); font-weight: 600; }
+
+/* ===== Ajustes: botones flotantes no tapan el contenido ni la foto ===== */
+.wa-float { right: 18px; bottom: 18px; padding: 14px; }
+.wa-float-text { display: none; }
+.snd-wrap { left: auto; right: 18px; bottom: 84px; }
+.snd-txt { display: none; }
+.snd-btn { padding: 12px; }
+.snd-hint { display: none; }
+@media (max-width: 900px) {
+  .wa-float { right: 14px; bottom: 14px; }
+  .snd-wrap { right: 14px; bottom: 76px; left: auto; }
+}
+
+/* Miniaturas de fotos por oficio (debajo de la lista, no sobre la foto) */
+.tab-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+.tab-thumbs button { padding: 0; border: 2px solid transparent; background: none; cursor: pointer; opacity: .6; transition: opacity .25s, border-color .25s; }
+.tab-thumbs button.on, .tab-thumbs button:hover { opacity: 1; border-color: var(--lx-gold); }
+.tab-thumbs img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+@media (max-width: 700px) { .tab-thumbs { grid-template-columns: repeat(4, 1fr); } }
