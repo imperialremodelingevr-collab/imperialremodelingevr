@@ -67,4 +67,16 @@ for (const route of Object.keys(ROUTES)) {
   }
   n++
 }
-console.log(`seo-pages: ${n} paginas generadas`)
+// Sitemap generado desde las mismas rutas: se actualiza en cada build.
+const today = new Date().toISOString().slice(0, 10)
+const prio = { '/': '1.0', '/services': '0.9', '/contact': '0.9', '/gallery': '0.7', '/about': '0.7', '/reviews': '0.6' }
+const urls = Object.keys(ROUTES).map((route) => {
+  const loc = SITE + (route === '/' ? '/' : route)
+  return `  <url><loc>${loc}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>${prio[route] ?? '0.5'}</priority></url>`
+})
+fs.writeFileSync(
+  path.join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
+)
+
+console.log(`seo-pages: ${n} paginas generadas + sitemap.xml`)
