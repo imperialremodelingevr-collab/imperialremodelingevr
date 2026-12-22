@@ -330,8 +330,7 @@ html.lenis, html.lenis body { height: auto; }
 .snd-btn.on .snd-bars i { opacity: 1; animation: eq 1s ease-in-out infinite; background: var(--gold-soft); }
 .snd-btn.on .snd-bars i:nth-child(2) { animation-delay: .15s; } .snd-btn.on .snd-bars i:nth-child(3) { animation-delay: .3s; } .snd-btn.on .snd-bars i:nth-child(4) { animation-delay: .45s; }
 @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 14px; } }
-.snd-hint { padding: 8px 12px; border-radius: 10px; font: 500 12.5px/1.3 'Inter', sans-serif; color: #fff; background: rgba(27,30,35,.92); max-width: 190px; animation: hvIn .6s ease both; }
-@media (max-width: 900px) { .snd-wrap { left: 12px; bottom: 12px; } .snd-txt { display: none; } .snd-btn { padding: 10px 12px; } .snd-hint { display: none; } }
+@media (max-width: 900px) { .snd-wrap { left: 12px; bottom: 12px; } .snd-txt { display: none; } .snd-btn { padding: 10px 12px; } }
 @media (prefers-reduced-motion: reduce) { .hv-video { transform: none; } .hv-content { translate: none; } .snd-btn.on .snd-bars i { animation: none; height: 10px; } }
 
 /* ===== Cada servicio entra a su manera (acompana a su sonido) ===== */
@@ -441,9 +440,14 @@ html.lenis, html.lenis body { height: auto; }
 .wa-float { right: 18px; bottom: 18px; padding: 14px; }
 .wa-float-text { display: none; }
 .snd-wrap { left: auto; right: 18px; bottom: 84px; }
-.snd-txt { display: none; }
-.snd-btn { padding: 12px; }
-.snd-hint { display: none; }
+.snd-btn { padding: 13px 18px 13px 15px; min-height: 48px; color: #fff; background: var(--lx-charcoal); border-color: var(--lx-gold); }
+.snd-btn .snd-txt { display: inline; }
+.snd-btn.compact { width: 48px; padding: 0; justify-content: center; }
+.snd-btn.compact .snd-txt { display: none; }
+/* barras de ecualizador: que se lea "musica" tambien en reposo */
+.snd-bars i { background: var(--gold-soft); opacity: 1; }
+.snd-bars i:nth-child(1) { height: 7px; } .snd-bars i:nth-child(2) { height: 14px; } .snd-bars i:nth-child(3) { height: 10px; } .snd-bars i:nth-child(4) { height: 5px; }
+.snd-btn:focus-visible { outline: 2px solid var(--lx-gold); outline-offset: 3px; }
 @media (max-width: 900px) {
   .wa-float { right: 14px; bottom: 14px; }
   .snd-wrap { right: 14px; bottom: 76px; left: auto; }

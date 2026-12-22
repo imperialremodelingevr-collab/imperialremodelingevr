@@ -3,9 +3,11 @@
  *  - SOLO suena el pedazo de la pagina donde estas. Nunca dos pedazos a la vez.
  *  - Al entrar, el pedazo empieza desde el principio; si te quedas, vuelve a empezar.
  *  - Al cambiar de pagina el pedazo anterior se apaga primero y luego entra el nuevo.
- * Apagada por defecto: el navegador exige que el visitante la active.
+ * Automatica: intenta sonar al abrir la web. Si el navegador lo bloquea (casi todos lo hacen
+ * en la primera visita), empieza sola con el primer toque, clic o tecla del visitante.
+ * Si el visitante la apaga, se respeta: no vuelve a sonar sola en sus proximas visitas.
  */
-import { SONG_URL, ROUTE_CUE, FADE_IN, FADE_OUT, SWITCH_OUT, SWITCH_GAP, UI_ACCENT } from '../audio/cues'
+import { SONG_URL, ROUTE_CUE, FADE_IN, FADE_OUT, SWITCH_OUT, SWITCH_GAP, PIECE_IN, INTRO_FADE, UI_ACCENT } from '../audio/cues'
 
 const KEY = 'imp_sound'
 const MASTER = 0.62
@@ -71,8 +73,56 @@ class SongEngine {
     return true
   }
 
-  async enable() {
+  /** Volumen general: sube de menos a mas (curva exponencial, natural al oido). */
+  _swell(seconds) {
+    const g = this.master.gain
+    const t = this.ctx.currentTime
+    g.cancelScheduledValues(t)
+    g.setValueAtTime(0.02, t)
+    g.exponentialRampToValueAtTime(MASTER, t + seconds)
+  }
+
+  /** Arranque automatico. Devuelve la funcion para cancelarlo. */
+  autoStart() {
+    try {
+      if (localStorage.getItem(KEY) === '0') return () => {}
+    } catch {
+      /* ignorar */
+    }
+    const AC = window.AudioContext || window.webkitAudioContext
+    if (!AC) return () => {}
+    if (!this.ctx) this.ctx = new AC()
+    const ctx = this.ctx
+    const EVENTS = ['pointerup', 'touchend', 'click', 'keydown']
+    let done = false
+    const stop = () => {
+      done = true
+      EVENTS.forEach((e) => window.removeEventListener(e, onGesture, true))
+      document.removeEventListener('visibilitychange', tryStart)
+      ctx.removeEventListener('statechange', tryStart)
+      this._cancelAuto = null
+    }
+    const tryStart = () => {
+      if (done || document.hidden || ctx.state !== 'running') return
+      stop()
+      this.enable(INTRO_FADE)
+    }
+    const onGesture = (e) => {
+      // el boton de musica se maneja solo; llamar, WhatsApp y correo no deben disparar la cancion
+      if (e.target.closest && e.target.closest('.snd-btn, a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me"]')) return
+      ctx.resume().then(tryStart, () => {})
+    }
+    EVENTS.forEach((e) => window.addEventListener(e, onGesture, true))
+    document.addEventListener('visibilitychange', tryStart)
+    ctx.addEventListener('statechange', tryStart)
+    this._cancelAuto = stop
+    ctx.resume().then(tryStart, () => {}) // si el navegador lo permite, suena sin tocar nada
+    return stop
+  }
+
+  async enable(fade = 2.5) {
     if (this.loading) return false
+    this._cancelAuto && this._cancelAuto()
     this.loading = true
     this._emit()
     try {
@@ -89,8 +139,7 @@ class SongEngine {
       } catch {
         /* ignorar */
       }
-      this.master.gain.cancelScheduledValues(this.ctx.currentTime)
-      this.master.gain.setTargetAtTime(MASTER, this.ctx.currentTime, 0.1)
+      this._swell(fade)
       this._stopCur(this.ctx.currentTime)
       this.setRoute(this.route)
       if (!this._vis) {
@@ -118,7 +167,12 @@ class SongEngine {
     } catch {
       /* ignorar */
     }
-    this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.1)
+    const g = this.master.gain
+    const now = this.ctx.currentTime
+    const level = g.value
+    g.cancelScheduledValues(now)
+    g.setValueAtTime(level, now)
+    g.setTargetAtTime(0, now, 0.1)
     this._stopCur(this.ctx.currentTime + 0.3)
     this._emit()
   }
@@ -140,7 +194,7 @@ class SongEngine {
       const src = ctx.createBufferSource()
       src.buffer = this.buf
       const g = ctx.createGain()
-      const fin = first ? 0.02 : FADE_IN
+      const fin = first ? PIECE_IN : FADE_IN
       g.gain.setValueAtTime(0.0001, t)
       g.gain.linearRampToValueAtTime(1, t + fin)
       g.gain.setValueAtTime(1, t + len - FADE_OUT)

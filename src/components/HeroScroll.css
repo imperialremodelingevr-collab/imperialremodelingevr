@@ -30,7 +30,7 @@ html body {
 
 /* Barra de progreso un poco mas arriba para no quedar debajo del boton de sonido */
 .hv-wrap .hv-timeline {
-  bottom: 96px;
+  bottom: 150px;
 }
 
 /* La barra ya no es arrastrable: solo muestra el avance del video */

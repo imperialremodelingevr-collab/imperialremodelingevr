@@ -15,9 +15,11 @@ export const BPM = 105
 export const BEAT = 60 / BPM // 0.571 s
 export const DOWNBEAT = 0.71
 
-export const FADE_OUT = 0.3 // al final de cada vuelta del pedazo (esconde cualquier resto)
-export const FADE_IN = 0.05 // al empezar cada vuelta
-export const SWITCH_OUT = 0.35 // al cambiar de pagina: el pedazo anterior se apaga en este tiempo
+export const FADE_OUT = 1.2 // al final de cada vuelta del pedazo (esconde cualquier resto)
+export const FADE_IN = 0.6 // al empezar cada vuelta
+export const SWITCH_OUT = 0.9 // al cambiar de pagina: el pedazo anterior se apaga en este tiempo
+export const PIECE_IN = 2.5 // al entrar a una pagina, su pedazo sube poco a poco en este tiempo
+export const INTRO_FADE = 8 // al abrir la web, la cancion sube de menos a mas en este tiempo
 export const SWITCH_GAP = 0.07 // silencio entre el pedazo que se apaga y el que entra (nunca suenan juntos)
 
 // Un pedazo por pagina: [inicio, fin] en segundos de la cancion

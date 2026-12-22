@@ -17,7 +17,7 @@ const translations = {
     heroT3: 'sueños',
     heroT4: 'con calidad y pasión.',
     heroSub:
-      'Diseño y remodelación integral en Dallas y el Metroplex. Cocinas, baños, pisos epoxy, electricidad, plomería y pintura — todo bajo un mismo techo, con artesanos propios y garantía total.',
+      'Diseño y remodelación integral en Dallas y el Metroplex. Cocinas, baños, pisos epoxy, electricidad, plomería y pintura — todo bajo un mismo techo, con un solo responsable y garantía total.',
     ctaBook: 'Reservar Estimación',
     ctaWork: 'Ver Trabajos',
     promoTitle: 'Oferta de Mayo',
@@ -56,9 +56,8 @@ const translations = {
     hvTL: 'Time-lapse',
     conceptTag: 'Visualización conceptual',
     sndEnable: 'Escuchar la canción',
-    sndMute: 'Canción activada',
+    sndMute: 'Apagar la música',
     sndLoading: 'Cargando…',
-    sndHint: 'Activa "Where Life Happens", la canción hecha para esta web',
     pjReal: 'Foto real',
     pjBefore: 'Antes',
     pjAfter: 'Después',
@@ -76,7 +75,7 @@ const translations = {
     svcH1: 'Seis disciplinas,',
     svcH2: 'una sola firma.',
     svcLede:
-      'Pase el cursor sobre cada placa — la imagen se inclina con el movimiento. Cada proyecto lleva un solo principal desde el primer boceto hasta el último azulejo. Sin subcontratistas. Sin relevos.',
+      'Pase el cursor sobre cada placa — la imagen se inclina con el movimiento. Cada proyecto lleva un solo principal desde el primer boceto hasta el último azulejo. Un solo responsable de principio a fin.',
     svcKitchen: 'Cocinas',
     svcKitchenP:
       'Gabinetería a medida, encimeras de cuarzo y mármol, iluminación integrada y diseño de flujo. Cocinas que envejecen con gracia.',
@@ -88,7 +87,7 @@ const translations = {
       'Metálicos, marmolados, mate. Superficies vertidas sin juntas para garajes, salas y comercios.',
     svcElec: 'Electricidad',
     svcElecP:
-      'Actualización de paneles, bajo voltaje, iluminación integrada. Licenciados e inspeccionados.',
+      'Actualización de paneles, bajo voltaje, iluminación integrada.',
     svcPlum: 'Plomería',
     svcPlumP:
       'Re-tuberías, accesorios, calentadores tankless, drenajes. El trabajo invisible que decide todo.',
@@ -106,15 +105,15 @@ const translations = {
     aboutLead:
       '"Una casa no se ensambla — se compone. Línea por línea, junta por junta, estación tras estación."',
     aboutP1:
-      'Imperial Remodeling EVR es un taller familiar de diseñadores, ebanistas, electricistas y plomeros operando bajo un mismo techo. Servimos a Dallas y el Metroplex desde hace más de una década, creciendo solamente por referencia — nunca por publicidad.',
+      'Imperial Remodeling EVR es una empresa familiar que coordina diseño, carpintería, electricidad y plomería con un solo responsable. Servimos a Dallas y el Metroplex desde hace más de una década, creciendo solamente por referencia — nunca por publicidad.',
     aboutP2:
-      'El mismo profesional que cotiza su proyecto coloca su última pieza. Sin teléfonos relevados. Sin oficios anónimos llegando un martes. Esto es lo que llamamos calidad imperial.',
+      'La misma persona que cotiza su proyecto responde por él hasta la última pieza. Usted siempre sabe con quién hablar y quién entra a su casa. Esto es lo que llamamos calidad imperial.',
     pillar1T: 'Licenciados y Asegurados',
-    pillar1D: 'GC-04827 · Bonded · Fully Insured',
+    pillar1D: 'Seguro vigente. Pida el certificado.',
     pillar2T: 'Garantía de 5 Años',
     pillar2D: 'Cubrimos cada junta y cada cable.',
     pillar3T: 'Todo Bajo Un Techo',
-    pillar3D: 'Sin subcontratistas anónimos.',
+    pillar3D: 'Un solo responsable de principio a fin.',
     pillar4T: 'A Tiempo. Punto.',
     pillar4D: '94% de proyectos en cronograma.',
     certCap: 'Home Depot · Path to Pro',
@@ -127,7 +126,7 @@ const translations = {
     certP:
       'Capacitación formal más una década en obra: por eso nuestro trabajo pasa la inspección a la primera, se mantiene en cronograma y dura por años. Sin improvisar — artesanía con credenciales, de principio a fin.',
     chip1: 'Home Depot Path to Pro',
-    chip2: 'Licencia · GC-04827',
+    chip2: 'Equipo bilingüe',
     chip3: 'Con Fianza y Seguro',
     chip4: 'Más de 10 Años',
     featTag: 'Destacado',
@@ -138,7 +137,7 @@ const translations = {
       'Una construcción de los años 90 reinventada como un hogar abierto y lleno de luz — cocina luminosa con isla grande, baño estilo spa y pisos sin juntas en toda la casa.',
     featS1: 'Semanas, de inicio a fin',
     featS2: 'Pies² renovados',
-    featS3: 'Oficios · un solo equipo propio',
+    featS3: 'Oficios · un solo responsable',
     featCta: 'Ver la galería completa',
     galEyebrow: 'Galería · Trabajos Recientes',
     galH1: 'Antes y',
@@ -207,7 +206,7 @@ const translations = {
     ftrServing: 'Con orgullo al servicio de Dallas y el Metroplex',
     ftrTag:
       'Remodelación de lujo en Dallas y el Metroplex — cocinas, baños, epoxy, electricidad, plomería y pintura, todo bajo un mismo techo.',
-    ftrCopy: '© 2026 Imperial Remodeling EVR LLC · Licencia #GC-04827 · Con Fianza y Seguro',
+    ftrCopy: '© 2026 Imperial Remodeling EVR LLC · Con Fianza y Seguro',
     waLabel: 'WhatsApp — estimación gratis',
     waText: 'WhatsApp',
     waMessage: 'Hola, me interesa una estimación gratuita para mi proyecto de remodelación.',
@@ -230,7 +229,7 @@ const translations = {
     heroT3: 'dreams',
     heroT4: 'with quality and passion.',
     heroSub:
-      'Full-service design & renovation across Dallas and the Metroplex. Kitchens, baths, epoxy floors, electrical, plumbing and painting — all under one roof, our own craftsmen, full warranty.',
+      'Full-service design & renovation across Dallas and the Metroplex. Kitchens, baths, epoxy floors, electrical, plumbing and painting — all under one roof, one point of contact, full warranty.',
     ctaBook: 'Book Estimate',
     ctaWork: 'See Our Work',
     promoTitle: 'May Promotion',
@@ -269,9 +268,8 @@ const translations = {
     hvTL: 'Time-lapse',
     conceptTag: 'Concept visualization',
     sndEnable: 'Play the song',
-    sndMute: 'Song on',
+    sndMute: 'Turn music off',
     sndLoading: 'Loading…',
-    sndHint: 'Play "Where Life Happens", the song made for this site',
     pjReal: 'Real photo',
     pjBefore: 'Before',
     pjAfter: 'After',
@@ -289,7 +287,7 @@ const translations = {
     svcH1: 'Six disciplines,',
     svcH2: 'one signature.',
     svcLede:
-      'Hover each plate — the image tilts with your cursor. Every project carries one principal from first sketch to the last tile. No subcontractors. No relays.',
+      'Hover each plate — the image tilts with your cursor. Every project carries one principal from first sketch to the last tile. One point of contact, start to finish.',
     svcKitchen: 'Kitchens',
     svcKitchenP:
       'Custom cabinetry, quartz and marble countertops, integrated lighting, and flow design. Kitchens that age gracefully.',
@@ -301,7 +299,7 @@ const translations = {
       'Metallic, marbled, matte. Seamless poured surfaces for garages, showrooms, and studios.',
     svcElec: 'Electrical',
     svcElecP:
-      'Panel upgrades, low voltage, integrated lighting. Licensed, permitted, inspected.',
+      'Panel upgrades, low voltage, integrated lighting.',
     svcPlum: 'Plumbing',
     svcPlumP:
       'Re-pipes, fixtures, tankless heaters, drains. The invisible work that decides everything.',
@@ -319,15 +317,15 @@ const translations = {
     aboutLead:
       '"A home is not assembled — it is composed. Line by line, joint by joint, season by season."',
     aboutP1:
-      "Imperial Remodeling EVR is a family-led shop of designers, joiners, electricians, and plumbers operating under one roof. We've served Dallas and the Metroplex for over a decade, growing by referral alone — never by advertisement.",
+      "Imperial Remodeling EVR is a family-led company that coordinates design, carpentry, electrical and plumbing under one point of contact. We've served Dallas and the Metroplex for over a decade, growing by referral alone — never by advertisement.",
     aboutP2:
-      'The same professional who quotes your project sets its final piece. No relayed phone calls. No anonymous trades arriving on a Tuesday. That is what we call imperial quality.',
+      'The same person who quotes your project answers for it down to the final piece. You always know who to call and who is coming into your home. That is what we call imperial quality.',
     pillar1T: 'Licensed & Insured',
-    pillar1D: 'GC-04827 · Bonded · Fully Insured',
+    pillar1D: 'Active coverage. Ask for the certificate.',
     pillar2T: '5-Year Warranty',
     pillar2D: 'We stand behind every joint and wire.',
     pillar3T: 'All Under One Roof',
-    pillar3D: 'No anonymous subcontractors.',
+    pillar3D: 'One point of contact, start to finish.',
     pillar4T: 'On Time. Period.',
     pillar4D: '94% of projects on schedule.',
     certCap: 'Home Depot · Path to Pro',
@@ -340,7 +338,7 @@ const translations = {
     certP:
       'Formal training plus a decade in the field is why our work passes inspection the first time, stays on schedule, and holds up for years. No guesswork — credentialed craftsmanship from start to finish.',
     chip1: 'Home Depot Path to Pro',
-    chip2: 'Licensed · GC-04827',
+    chip2: 'Bilingual team',
     chip3: 'Bonded & Insured',
     chip4: '10+ Years Experience',
     featTag: 'Featured',
@@ -351,7 +349,7 @@ const translations = {
       'A dated 1990s build reimagined as an open, light-filled home — a bright open kitchen with a large island, a spa-style bath, and seamless flooring throughout.',
     featS1: 'Weeks, start to finish',
     featS2: 'Sq ft renovated',
-    featS3: 'Trades, one in-house crew',
+    featS3: 'Trades, one point of contact',
     featCta: 'See the full gallery',
     galEyebrow: 'Gallery · Recent Work',
     galH1: 'Before and',
@@ -420,7 +418,7 @@ const translations = {
     ftrServing: 'Proudly serving Dallas & the Metroplex',
     ftrTag:
       'Luxury remodeling across Dallas & the Metroplex — kitchens, baths, epoxy, electrical, plumbing and painting, all under one roof.',
-    ftrCopy: '© 2026 Imperial Remodeling EVR LLC · License #GC-04827 · Bonded · Insured',
+    ftrCopy: '© 2026 Imperial Remodeling EVR LLC · Bonded · Insured',
     waLabel: 'WhatsApp — free estimate',
     waText: 'WhatsApp',
     waMessage: 'Hi, I am interested in a free estimate for my remodeling project.',
