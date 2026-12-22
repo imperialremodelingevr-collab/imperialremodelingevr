@@ -5,7 +5,7 @@
  *  - Al cambiar de pagina el pedazo anterior se apaga primero y luego entra el nuevo.
  * Automatica: intenta sonar al abrir la web. Si el navegador lo bloquea (casi todos lo hacen
  * en la primera visita), empieza sola con el primer toque, clic o tecla del visitante.
- * Si el visitante la apaga, se respeta: no vuelve a sonar sola en sus proximas visitas.
+ * Si el visitante la apaga, se queda apagada durante esa visita (pestana); en la siguiente arranca de nuevo.
  */
 import { SONG_URL, ROUTE_CUE, FADE_IN, FADE_OUT, SWITCH_OUT, SWITCH_GAP, PIECE_IN, INTRO_FADE, UI_ACCENT } from '../audio/cues'
 
@@ -85,7 +85,7 @@ class SongEngine {
   /** Arranque automatico. Devuelve la funcion para cancelarlo. */
   autoStart() {
     try {
-      if (localStorage.getItem(KEY) === '0') return () => {}
+      if (sessionStorage.getItem(KEY) === '0') return () => {}
     } catch {
       /* ignorar */
     }
@@ -135,7 +135,7 @@ class SongEngine {
       if (!(await this._load())) return false
       this.on = true
       try {
-        localStorage.setItem(KEY, '1')
+        sessionStorage.setItem(KEY, '1')
       } catch {
         /* ignorar */
       }
@@ -163,7 +163,7 @@ class SongEngine {
     if (!this.ctx || !this.master) return
     this.on = false
     try {
-      localStorage.setItem(KEY, '0')
+      sessionStorage.setItem(KEY, '0')
     } catch {
       /* ignorar */
     }
